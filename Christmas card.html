@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="stylesheet" href="./style.css">
+<title>Merry Christmas at Costello</title>
+</head>
+<body>
+<div class="namePrompt" id="namePrompt">
+    <h3> A little Christmas surprise...</h3>
+    <p>Please enter your name to open your card</p>
+    <input type="text" id="userName" placeholder="Your name">
+    <button onclick="openCard()">Open my card</button>
+</div>
+
+
+    <div class="snow">
+        <span>❄</span>
+        <span>❅</span>
+        <span>❆</span>
+        <span>❄</span>
+        <span>❅</span>
+        <span>❆</span>
+        <span>❄</span>
+        <span>❅</span>
+        <span>❆</span>
+        <span>❄</span>
+    </div>
+
+	<div class="christmasCard">
+		<div class="cardFront">
+		<h3 class= "greetings">Merry Christmas</h3>
+	<div class="festiveDivider">
+    ✦ ❄ ✦
+</div>
+    <img src="./logo.png"
+         alt="Costello Logo"
+         class="cardLogo">
+
+	</div>
+
+	<div class="cardInside">
+		<h3 class="back">Merry Christmas</h3>
+		<p class="dear" id="recipient">Dear valued staff member,</p>
+		<p>
+May your Christmas be merry, your Wi-Fi be strong, your passwords be remembered, and your New Year be free of unexpected updates!
+		</p><p>
+Wishing you a happy holidays, unlimited mince pies, and a wonderful New Year!
+		</p>
+			
+		<p class="teamName">IT Team</p>
+	</div>
+</div>
+<script>
+function openCard() {
+    const userName = document.getElementById("userName").value.trim();
+
+    if (!userName) {
+        alert("Please enter your name first!");
+        return;
+    }
+
+    document.getElementById("recipient").textContent =
+        "Dear " + userName + ",";
+
+    document.getElementById("namePrompt").style.display = "none";
+
+    // Wait 3 seconds before enabling the flip
+    setTimeout(function() {
+        document.querySelector(".christmasCard").classList.add("cardReady");
+    }, 2000);
+}
+</script>
+
+</body>
+</html>

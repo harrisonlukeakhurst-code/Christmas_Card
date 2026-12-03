@@ -1,0 +1,277 @@
+
+body {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    background-color: #D2C2A8;
+}
+
+.christmasCard {
+    position: relative;
+    width: 500px;
+    height: 700px;
+    cursor: pointer;
+    transform-style: preserve-3d;
+    perspective: 2500px;
+    transition: 2s;
+}
+
+.namePrompt {
+    position: fixed;
+    inset: 0;
+    background: #B9A58A;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+    font-family: Georgia, serif;
+    text-align: center;
+}
+
+.namePrompt h3 {
+    color: #24513a;
+    font-size: 28px;
+}
+
+.namePrompt p {
+    color: #45453e;
+}
+
+.namePrompt input {
+    padding: 12px;
+    font-size: 16px;
+    border: 1px solid #c5a45d;
+    border-radius: 5px;
+    margin: 10px;
+}
+
+.namePrompt button {
+    padding: 12px 25px;
+    background: #24513a;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.christmasCard.cardReady:hover {
+    transform: translateX(100px);
+}
+
+.christmasCard.cardReady:hover .cardFront {
+    transform: rotateY(-180deg);
+}
+
+.christmasCard.cardReady:hover .greetings {
+    opacity: 0;
+}
+
+.cardFront {
+    position: relative;
+    background-color: #fff;
+    background-image: url("./Tree.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    width: 500px;
+    height: 700px;
+    overflow: hidden;
+    transform-origin: left;
+	z-index: 2;
+    box-shadow: inset 100px 20px 100px rgba(0,0,0,0.2),
+                30px 0 50px rgba(0,0,0,0.4);
+
+    transition: 0.6s;
+}
+
+.cardLogo {
+    position: absolute;
+    width: 180px;
+    height: auto;
+
+    top: 50%;
+    left: 50%;
+
+    transform: translate(-50%, -50%);
+
+    z-index: 2;
+
+    filter: drop-shadow(0 4px 8px rgba(0,0,0,0.25));
+}
+
+.greetings {
+    font-family: Georgia, serif;
+    text-align: center;
+    font-size: 46px;
+    font-weight: medium;
+    letter-spacing: 2px;
+    margin: 80px 10px;
+    color: #e6c46a;
+   white-space: nowrap;
+    text-shadow:
+        4px 4px 8px rgba(0,0,0,0.7);
+    background: rgba(0,0,0,0.25);
+    transition: opacity 0.4s ease;
+}
+
+.cardInside {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 500px;
+    height: 700px;
+    box-sizing: border-box;
+    padding: 45px 35px;
+
+    background-color: #fffdf5;
+    background-image:
+        radial-gradient(circle at 10% 10%, rgba(190,160,95,0.08), transparent 30%),
+        radial-gradient(circle at 90% 90%, rgba(190,160,95,0.08), transparent 30%);
+
+    z-index: 1;
+    box-shadow: inset 0 0 35px rgba(0,0,0,0.08);
+}
+
+/* Decorative gold border */
+.cardInside::before {
+    content: "";
+    position: absolute;
+    inset: 18px;
+    border: 1px solid #c5a45d;
+    pointer-events: none;
+}
+
+/* Main heading */
+.back {
+    font-family: Georgia, serif;
+    color: #24513a;
+    text-align: center;
+    font-size: 36px;
+    font-weight: normal;
+    margin: 25px 0 15px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid #c5a45d;
+}
+
+/* Greeting and message */
+.cardInside p {
+    font-family: Georgia, serif;
+    font-size: 18px;
+    line-height: 1.7;
+    color: #45453e;
+    margin: 25px 15px;
+}
+
+/* Recipient name */
+.cardInside p:first-of-type {
+    color: #24513a;
+    font-weight: bold;
+    font-size: 20px;
+}
+
+/* Signature */
+.cardInside .name {
+    position: absolute;
+    right: 45px;
+    top: 0px;
+    color: #24513a;
+    font-family: Georgia, serif;
+    font-size: 25px;
+    font-style: italic;
+    margin: 0;
+}
+
+.festiveDivider {
+    position: relative;
+    z-index: 3;
+    display: block;
+    width: 100%;
+    text-align: center;
+    color: #e6c46a;
+    font-size: 24px;
+    letter-spacing: 8px;
+    margin-top: -70px;
+    margin-bottom: 25px;
+    text-shadow: 1px 1px 5px rgba(0,0,0,0.7);
+}
+
+.teamName {
+    position: absolute;
+    bottom: 45px;
+    right: 45px;
+    width: auto;
+    text-align: right;
+    font-family: Georgia, serif;
+    font-size: 20px !important;
+    font-weight: bold;
+    letter-spacing: normal;
+    color: #24513a !important;
+    margin: 0;
+}
+
+.snow {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 500px;
+    height: 700px;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 10;
+    opacity: 0;
+    transition: opacity 1s ease;
+}
+
+.christmasCard:hover .snow {
+    opacity: 1;
+}
+
+.snow {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 10;
+    opacity: 0;
+    transition: opacity 1s ease;
+}
+
+/* Snow appears when the card is hovered */
+body:has(.christmasCard:hover) .snow {
+    opacity: 1;
+}
+
+.snow span {
+    position: absolute;
+    top: -30px;
+    color: white !important;
+    font-size: 22px;
+    text-shadow: 0 0 6px white, 0 0 10px #b8dfff;
+    animation: snowfall 8s linear infinite;
+}
+
+.snow span:nth-child(1) { left: 5%; animation-delay: 0s; }
+.snow span:nth-child(2) { left: 15%; animation-delay: 2s; }
+.snow span:nth-child(3) { left: 25%; animation-delay: 4s; }
+.snow span:nth-child(4) { left: 35%; animation-delay: 1s; }
+.snow span:nth-child(5) { left: 45%; animation-delay: 3s; }
+.snow span:nth-child(6) { left: 55%; animation-delay: 0.5s; }
+.snow span:nth-child(7) { left: 65%; animation-delay: 2.5s; }
+.snow span:nth-child(8) { left: 75%; animation-delay: 4.5s; }
+.snow span:nth-child(9) { left: 85%; animation-delay: 1.5s; }
+.snow span:nth-child(10) { left: 95%; animation-delay: 3.5s; }
+
+@keyframes snowfall {
+    from {
+        transform: translateY(0) rotate(0deg);
+    }
+    to {
+        transform: translateY(110vh) rotate(360deg);
+    }
+}
